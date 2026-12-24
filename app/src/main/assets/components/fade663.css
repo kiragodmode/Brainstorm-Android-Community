@@ -1,0 +1,31 @@
+﻿/* 6.63: Notes-inspired feathered card surfaces. Paint only; no animation or layout changes. */
+@media (forced-colors: none) {
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets > .h17-grid > .h17-card.h17-device[data-haw657-merged],
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=cal] #cal,body>#cal[data-wipe-preview]) #cal8-month,
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=alarm] #alarm,body>#alarm[data-wipe-preview]) :is(#alarm447-device-status,#alarm173-hero) {
+    background:linear-gradient(115deg,color-mix(in srgb,var(--card,var(--control)) 70%,transparent),color-mix(in srgb,var(--card,var(--control)) 18%,transparent) 85%,transparent)!important;
+    border-color:transparent!important;box-shadow:none!important;
+  }
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets .h17-card.h17-device[data-haw657-merged] .hd-pair[data-hd-size=compact] .hd-performance.hd-perf-compact {
+    background:linear-gradient(100deg,color-mix(in srgb,var(--control,var(--card)) 55%,transparent),transparent)!important;
+    border-color:transparent!important;box-shadow:none!important;
+  }
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=cal] #cal,body>#cal[data-wipe-preview]) #cal8-month #days > button:not(.sel,.now,[aria-current=true],:focus-visible,:active) {
+    background:linear-gradient(110deg,color-mix(in srgb,var(--card,var(--control)) 55%,transparent),color-mix(in srgb,var(--card,var(--control)) 15%,transparent))!important;
+    border-color:transparent!important;box-shadow:none!important;
+  }
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=cal] #cal,body>#cal[data-wipe-preview]) #cal8-month #days > button[data-weekend]:not(.sel,.now,[aria-current=true],:focus-visible,:active) {
+    background:linear-gradient(110deg,color-mix(in srgb,var(--ca85-weekend) 25%,var(--card)),color-mix(in srgb,var(--ca85-weekend) 8%,transparent))!important;
+  }
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=cal] #cal,body>#cal[data-wipe-preview]) #todos .cal23-task,
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=alarm] #alarm,body>#alarm[data-wipe-preview]) #alist .ca51-alarm {
+    --fade663-base:var(--card,var(--control));
+    background:linear-gradient(115deg,color-mix(in srgb,var(--fade663-base) 65%,transparent),color-mix(in srgb,var(--fade663-base) 18%,transparent) 85%,transparent)!important;
+    border-color:transparent!important;box-shadow:none!important;
+  }
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=cal] #cal,body>#cal[data-wipe-preview]) #todos .cal23-task:not(.dn) {border-inline-start-color:var(--cal-priority,transparent)!important}
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=alarm] #alarm,body>#alarm[data-wipe-preview]) #alist .ca51-alarm.ca51-on.a173-next {border-inline-start-color:var(--accentFg)!important}
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=alarm] #alarm,body>#alarm[data-wipe-preview]) #alist .ca51-alarm.a249-past:not(.a173-next) {--fade663-base:var(--a249-fill,var(--card))}
+  html:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=alarm] #alarm,body>#alarm[data-wipe-preview]) #alist .ca51-alarm.ca51-off {--fade663-base:color-mix(in srgb,var(--card,var(--control)) 75%,transparent)}
+}
+

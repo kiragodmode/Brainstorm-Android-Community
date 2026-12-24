@@ -1,0 +1,55 @@
+/* Only real pending states, only with 5.93's existing motion policy. Decorations
+   neither intercept interaction nor replace ready rows or accessible status. */
+html[data-nav593-motion] body[data-surface=notes]:has(#list[data-lf594-search]) #glass-search,
+html[data-nav593-motion] body[data-surface=contacts]:has(#clist[data-lf594-search]) .ci517-searchbar,
+html[data-nav593-motion] body[data-surface=contacts]:has(#clist[data-lf594-search]) #contacts-search .bar,
+html[data-nav593-motion] body[data-surface=clips]:has(#plist[data-lf594-search]) #clips-search .bar,
+html[data-nav593-motion] body[data-surface=xdeck] #xd479-command[data-lf594-quiet]{
+ position:relative;
+}
+html[data-nav593-motion] body[data-surface=notes]:has(#list[data-lf594-search]) #glass-search::after,
+html[data-nav593-motion] body[data-surface=contacts]:has(#clist[data-lf594-search]) .ci517-searchbar::after,
+html[data-nav593-motion] body[data-surface=contacts]:has(#clist[data-lf594-search]) #contacts-search .bar::after,
+html[data-nav593-motion] body[data-surface=clips]:has(#plist[data-lf594-search]) #clips-search .bar::after,
+html[data-nav593-motion] body[data-surface=xdeck] #xd479-command[data-lf594-quiet]::after{
+ content:"";position:absolute;inset:auto 8px 1px;block-size:2px;border-radius:2px;
+ background:color-mix(in srgb,var(--accentFg,var(--acc)) 55%,transparent);pointer-events:none;
+ animation:nav593-skeleton-in 150ms 90ms both
+}
+/* Inline dot, not another spinner, overlay or duplicate status announcement. */
+html[data-nav593-motion] body[data-surface=contacts]:not(:has(#clist[data-lf594-search])) #contacts-cloud488 [data-lf594-quiet]::before,
+html[data-nav593-motion] #cloud283-panel [data-lf594-quiet]::before{
+ content:"";display:inline-block;inline-size:6px;block-size:6px;border-radius:50%;margin-inline-end:6px;vertical-align:.13em;
+ background:var(--accentFg,var(--acc));pointer-events:none;animation:nav593-skeleton-in 150ms 90ms both
+}
+/* These states already mean no usable rows. Match the existing state/ARIA,
+   not text or credentials. Loaded filenames and search rows are never dimmed. */
+html[data-nav593-motion] #home17-search .h17s-empty[data-state=busy]::after,
+html[data-nav593-motion] body[data-surface=home17-section] [aria-busy="true"] > .hcf483-files:empty::after{
+ content:"";display:block;box-sizing:border-box;width:min(100%,300px);height:60px;margin:7px auto 0;
+ --lf594-fill:color-mix(in srgb,var(--control,var(--raised)) 82%,transparent);
+ background:
+  linear-gradient(var(--lf594-fill),var(--lf594-fill)) 0 0/88% 12px no-repeat,
+  linear-gradient(var(--lf594-fill),var(--lf594-fill)) 0 19px/100% 12px no-repeat,
+  linear-gradient(var(--lf594-fill),var(--lf594-fill)) 0 38px/65% 12px no-repeat;
+ border-radius:8px;pointer-events:none;animation:nav593-skeleton-in 210ms 90ms both
+}
+html[data-nav593-motion] body[data-surface=home17-section] [aria-busy="true"] > .hcf483-files:empty::after{
+ grid-column:1/-1;margin-inline:0
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-nav593-motion] body[data-surface=notes] #glass-search::after,
+ html[data-nav593-motion] body[data-surface=contacts] :is(.ci517-searchbar,#contacts-search .bar)::after,
+ html[data-nav593-motion] body[data-surface=clips] #clips-search .bar::after,
+ html[data-nav593-motion] body[data-surface=xdeck] #xd479-command::after,
+ html[data-nav593-motion] :is(#contacts-cloud488,#cloud283-panel) [data-lf594-quiet]::before,
+ html[data-nav593-motion] #home17-search .h17s-empty[data-state=busy]::after,
+ html[data-nav593-motion] body[data-surface=home17-section] [aria-busy="true"] > .hcf483-files:empty::after{animation:none;display:none}
+}
+
+/* Internal dock: genuine catalogue or empty pending search only. */
+.ga-grid-overlay:not([hidden]) .ga-grid-picker [data-ga616-loading]::after{content:"";display:block;width:min(64%,180px);height:8px;border-radius:6px;margin:6px 0;background-color:var(--control,rgba(138,164,208,.14));pointer-events:none}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html[data-nav593-motion]:not([data-fast-mode="on"]):not([data-glass-motion="reduced"]):not([data-glass-tactical-motion="reduced"]):not([data-visual-effects="fewer"]):not([data-ui-pressure]:not([data-ui-pressure="0"])) .ga-grid-overlay:not([hidden]) .ga-grid-picker [data-ga616-loading]::after,
+ html[data-nav593-motion]:not([data-fast-mode="on"]):not([data-glass-motion="reduced"]):not([data-glass-tactical-motion="reduced"]):not([data-visual-effects="fewer"]):not([data-ui-pressure]:not([data-ui-pressure="0"])) .ga-grid-overlay:not([hidden]) .ga-grid-picker .ga-global-search-host:not([hidden]) #home17-search .h17s-empty[data-state="busy"]::after{content:"";display:block;width:min(64%,180px);height:8px;border-radius:6px;margin:6px auto;background:var(--control,rgba(138,164,208,.14));background-image:linear-gradient(100deg,transparent 43%,rgba(158,178,220,.15) 50%,transparent 57%);background-size:230% 100%;background-repeat:no-repeat;animation:ws616-sweep 1.8s linear -.47s infinite;pointer-events:none}
+}

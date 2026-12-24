@@ -1,0 +1,49 @@
+/* Same tab geometry and accessible state; only the selected backdrop moves. */
+html[data-nav593-motion] body nav#nav[data-nav593-active] > #glass-marker{
+ display:block!important;position:absolute!important;inset:auto;
+ z-index:0!important;pointer-events:none!important;box-sizing:border-box;
+ background:var(--nav363-selected,var(--axis,var(--control)))!important;
+ border:0!important;border-radius:10px!important;box-shadow:none!important;
+ transform-origin:0 0;transition:none!important;animation:none!important
+}
+html[data-nav593-motion] body nav#nav[data-nav593-active] > button{
+ position:relative;z-index:1
+}
+html[data-nav593-motion] body nav#nav[data-nav593-active] > button:is(.on,[aria-current="page"]){
+ background:transparent!important
+}
+/* Real pending states only. No fabricated percentage, network calls,
+   inserted loading delay, repeating animation, or blocked interactions. */
+html[data-nav593-motion] body[data-surface=gallery] #gallery[data-lazy47-pending] #ggrid:empty::before,
+html[data-nav593-motion] body[data-surface=gallery] #gallery:has(#g9-scan-bar[data-active]:not([hidden])) #ggrid:empty::before,
+html[data-nav593-motion] body[data-surface=files] #files[data-lazy47-pending] #flist:empty::before,
+html[data-nav593-motion] body[data-surface=files] #flist[data-f47-loading] .f47-loading::after,
+html[data-nav593-motion] body[data-surface=music] #music[data-lazy47-pending] #music15-rows:empty::before,
+html[data-nav593-motion] body[data-surface=music] #music15-rows > .m18-empty[data-phase="scanning"]::after,
+html[data-nav593-motion] body[data-surface=music] #music[data-lazy47-pending] #music15-rows > .m18-empty[data-phase="idle"]::after{
+ content:"";display:block;grid-column:1/-1;align-self:stretch;box-sizing:border-box;
+ width:100%;height:132px;margin:8px 0 0;border-radius:12px;pointer-events:none;
+ --nav593-skeleton:color-mix(in srgb,var(--control,var(--raised)) 82%,transparent);
+ background:
+  linear-gradient(var(--nav593-skeleton),var(--nav593-skeleton)) 0 0/82% 23px no-repeat,
+  linear-gradient(var(--nav593-skeleton),var(--nav593-skeleton)) 0 35px/100% 26px no-repeat,
+  linear-gradient(var(--nav593-skeleton),var(--nav593-skeleton)) 0 73px/67% 26px no-repeat;
+ animation:nav593-skeleton-in 230ms 70ms both
+}
+html[data-nav593-motion] body[data-surface=gallery] #ggrid:empty::before{
+ height:128px;background:
+ linear-gradient(var(--nav593-skeleton),var(--nav593-skeleton)) 0 0/48% 118px no-repeat,
+ linear-gradient(var(--nav593-skeleton),var(--nav593-skeleton)) 100% 0/48% 118px no-repeat
+}
+@keyframes nav593-skeleton-in{from{opacity:0}to{opacity:.8}}
+/* 5.91–5.92 Notes dock CSS previously ignored the app animation switch.
+   Apply the same policy to those local transitions, not the editor actions. */
+html:not([data-nav593-motion]) body:is([data-surface=notes],[data-surface=editor]) :is(#brainstorm-header,#glass-footer,#notes592-editor-actions),
+html:not([data-nav593-motion]) body[data-surface=notes] #brainstorm-header>*{animation:none!important}
+@media(prefers-reduced-motion:reduce){html body nav#nav > #glass-marker{transition:none!important;animation:none!important}}
+
+/* Main tabs use a single compositor entrance, or the finger-driven wipe.
+   Do not replay legacy glass-enter/fade on display:none → flex. */
+html body > .page:is(#home17-section,#glass-main,#cal,#alarm,#contacts,#clips,#gallery,#videos,#music,#files,#xdeck){
+ animation:none!important
+}

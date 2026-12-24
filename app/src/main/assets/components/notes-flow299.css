@@ -1,0 +1,22 @@
+/* Fixed optical feedback; no sticky obstacles, blurred layer, or transformed text. */
+#notes-flow299{
+ position:fixed;z-index:1;pointer-events:none;overflow:hidden;contain:strict;
+}
+#notes-flow299[hidden]{display:none}
+#notes-flow299 span{
+ position:absolute;left:0;right:0;height:clamp(20px,6.6vh,49px);
+ opacity:0;transition:opacity 250ms cubic-bezier(.2,.72,.3,1);
+}
+#notes-flow299 span:first-child{
+ top:0;
+ background:radial-gradient(ellipse at 50% 0,var(--acc) 0%,transparent 72%);
+}
+#notes-flow299 span:last-child{
+ bottom:0;
+ background:radial-gradient(ellipse at 50% 100%,var(--acc) 0%,transparent 72%);
+}
+#notes-flow299[data-flow-direction=up] span:first-child,
+#notes-flow299[data-flow-direction=down] span:last-child{transition-duration:95ms}
+@media (prefers-reduced-motion:reduce),(forced-colors:active){
+ #notes-flow299{display:none!important}
+}

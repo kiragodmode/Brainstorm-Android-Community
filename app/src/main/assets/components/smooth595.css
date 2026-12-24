@@ -1,0 +1,64 @@
+/* Same soft curve for the bottom bar and loading exit; no layout changes. */
+html[data-nav593-motion] body nav#nav{--smooth595-ease:cubic-bezier(.22,1,.36,1)}
+html[data-nav593-motion] body nav#nav[data-nav593-active] > #glass-marker{
+ background:var(--control)!important;
+ background:color-mix(in srgb,var(--nav363-shell,var(--raised)) 85%,var(--ink))!important;
+ /* Single quiet rim on the existing marker; no blur, layer or paint loop. */
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)!important
+}
+html[data-nav593-motion] body nav#nav[data-smooth595-loading]::after{
+ content:""!important;display:block!important;position:absolute;inset:1px auto auto 50%;inline-size:min(20%,92px);block-size:2px;
+ border-radius:2px;transform:translateX(-50%);pointer-events:none;z-index:2;opacity:0;
+ background:currentColor;
+ transition:opacity 250ms var(--smooth595-ease);
+}
+html[data-nav593-motion] body nav#nav[data-smooth595-loading=show]::after{
+ opacity:.34;transition-duration:110ms;animation:smooth597-enter 110ms var(--smooth595-ease) backwards
+}
+html[data-nav593-motion] body nav#nav > button:active:not(:disabled){transform:none}
+html[data-nav593-motion] body nav#nav > button > i{
+ transform:none!important;transition:transform 350ms var(--smooth595-ease)!important
+}
+html[data-nav593-motion] body nav#nav > button:is([data-smooth595-pressed],:active):not(:disabled) > i{
+ transform:scale(.93)!important;transition-duration:110ms!important
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-nav593-motion] body nav#nav[data-smooth595-loading]::after{display:none!important}
+ html[data-nav593-motion] body nav#nav > button > i{transform:none!important;transition:none!important}
+}
+
+/* Existing quiet search and status indicators stay neutral as well. */
+html[data-nav593-motion] body[data-surface=notes]:has(#list[data-lf594-search]) #glass-search::after,
+html[data-nav593-motion] body[data-surface=contacts]:has(#clist[data-lf594-search]) :is(.ci517-searchbar,#contacts-search .bar)::after,
+html[data-nav593-motion] body[data-surface=clips]:has(#plist[data-lf594-search]) #clips-search .bar::after,
+html[data-nav593-motion] body[data-surface=xdeck] #xd479-command[data-lf594-quiet]::after,
+html[data-nav593-motion] body[data-surface=contacts]:not(:has(#clist[data-lf594-search])) #contacts-cloud488 [data-lf594-quiet]::before,
+html[data-nav593-motion] #cloud283-panel [data-lf594-quiet]::before{
+ background:color-mix(in srgb,currentColor 40%,transparent)
+}
+
+/* Remove the generated edge instantly on cancellation; normal exit retains it
+   until its owner finishes the same 250ms fade. Local wrappers reuse ::after. */
+@keyframes smooth597-enter{from{opacity:0}to{opacity:.34}}
+html[data-nav593-motion] body :is(#xd479-command,#glass-search,.ci517-searchbar,#contacts-search .bar,#clips-search .bar,#home17-search .h17s-field,#panel > .pf > .ws524-bar)[data-smooth595-loading]{
+ position:relative;
+}
+html[data-nav593-motion] body :is(#xd479-command,#glass-search,.ci517-searchbar,#contacts-search .bar,#clips-search .bar,#home17-search .h17s-field,#panel > .pf > .ws524-bar,#panel > .ws524-bar)[data-smooth595-loading]::after{
+ content:""!important;display:block!important;position:absolute;inset:auto auto 1px 50%;inline-size:min(20%,92px);block-size:2px;
+ border-radius:2px;transform:translateX(-50%);pointer-events:none;z-index:2;opacity:0;
+ background:currentColor!important;
+ inset:auto auto 1px 50%!important;block-size:2px!important;
+ transition:none!important;
+ animation:none!important;
+}
+html[data-nav593-motion] body :is(#xd479-command,#glass-search,.ci517-searchbar,#contacts-search .bar,#clips-search .bar,#home17-search .h17s-field,#panel > .pf > .ws524-bar,#panel > .ws524-bar)[data-smooth595-loading=show]::after{
+ opacity:.34;animation:smooth597-enter 110ms cubic-bezier(.22,1,.36,1) backwards!important;
+}
+@keyframes smooth597-exit{from{opacity:.34}to{opacity:0}}
+html[data-nav593-motion] body :is(nav#nav,#xd479-command,#glass-search,.ci517-searchbar,#contacts-search .bar,#clips-search .bar,#home17-search .h17s-field,#panel > .pf > .ws524-bar,#panel > .ws524-bar)[data-smooth595-loading=exit]::after{
+ animation:smooth597-exit 250ms cubic-bezier(.22,1,.36,1) both!important;
+}
+html[data-nav593-motion] body #panel:has(> .pf > .ws524-bar[data-smooth595-loading], > .ws524-bar[data-smooth595-loading]) #cloud283-panel [data-lf594-quiet]::before{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ html[data-nav593-motion] body :is(#xd479-command,#glass-search,.ci517-searchbar,#contacts-search .bar,#clips-search .bar,#home17-search .h17s-field,#panel > .pf > .ws524-bar,#panel > .ws524-bar)[data-smooth595-loading]::after{display:none!important}
+}

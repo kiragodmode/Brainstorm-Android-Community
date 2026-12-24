@@ -1,0 +1,85 @@
+/* Quiet one-shot motion. Geometry and touch bounds remain owned by the original controls. */
+#cal #days{position:relative;}
+#cal #days .c60-day-glide{
+ position:absolute;z-index:1;pointer-events:none;display:block;box-sizing:border-box;transform-origin:top left;
+ border:2px solid var(--accentFg);border-radius:9px;box-shadow:inset 0 0 0 1px var(--shine);
+}
+.h17-todos .c60-progress{position:relative;block-size:6px;margin:5px 0 7px;isolation:isolate;}
+.h17-todos .c60-progress progress{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;opacity:0;}
+.h17-todos .c60-progress-track{position:absolute;inset:0;border-radius:999px;overflow:hidden;background:var(--line);pointer-events:none;}
+.h17-todos .c60-progress-value{
+ position:absolute;inset-block:0;inset-inline-start:0;inline-size:0;background:var(--acc);border-radius:inherit;
+}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-glass-tactical-motion=reduced]):not([data-ui-pressure="1"]):not([data-ui-pressure="2"]) body:not([data-ui-scroll51])
+ :is(.h17-card,#cal8-task-list,#alarm,#list,#calc-regular,.calc-abcd) button:not(:disabled) svg{
+  transition:scale 125ms cubic-bezier(.18,.72,.25,1);
+ }
+ :root:not([data-glass-tactical-motion=reduced]):not([data-ui-pressure="1"]):not([data-ui-pressure="2"]) body:not([data-ui-scroll51])
+ :is(.h17-card,#cal8-task-list,#alarm,#list,#calc-regular,.calc-abcd) button:not(:disabled):active svg{scale:.91}
+}
+
+/* Use the same ink and materials, but give each kind of information its own finish. */
+:root:not([data-glass-family=tactical]){
+ --c60-paper:color-mix(in srgb,var(--axis) 79%,#e5b871);
+ --c60-instrument:color-mix(in srgb,var(--axis) 76%,#69a5dc);
+ --c60-inbox:color-mix(in srgb,var(--axis) 75%,#63b69e);
+ --c60-photo:color-mix(in srgb,var(--axis) 80%,#a28bc9);
+}
+:root:not([data-glass-family=tactical]) #home17-widgets .h17-time-duo{
+ background:linear-gradient(110deg,color-mix(in srgb,var(--axis) 58%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--c60-paper) 37%,var(--card)));
+}
+:root:not([data-glass-family=tactical]) #home17-widgets .h17-device{
+ background:linear-gradient(150deg,color-mix(in srgb,var(--c60-instrument) 53%,var(--card)),var(--card) 66%);
+}
+:root:not([data-glass-family=tactical]) #home17-widgets .h17-device .hd-cell{
+ background:color-mix(in srgb,var(--c60-instrument) 26%,var(--glass));font-variant-numeric:tabular-nums;
+}
+:root:not([data-glass-family=tactical]) #home17-widgets .h17-wa-todos{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--c60-inbox) 46%,var(--card)),var(--card) 62%);
+}
+:root:not([data-glass-family=tactical]) #home17-widgets .h17-notes{
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c60-paper) 52%,var(--card)),var(--card) 68%);
+}
+:root:not([data-glass-family=tactical]) #home17-widgets .h17-gallery{
+ background:linear-gradient(155deg,color-mix(in srgb,var(--c60-photo) 55%,var(--card)),var(--card) 70%);
+}
+#home17-widgets .h17-gallery .h17-photo{
+ box-shadow:0 1px 0 var(--shine),0 2px 5px var(--line);border-color:var(--gb);
+}
+:root:not([data-glass-family=tactical]) #home17-widgets .h17-notes .h17-note-row{
+ background:linear-gradient(90deg,color-mix(in srgb,var(--c60-paper) 59%,var(--card)),var(--glass));
+ border-inline-start:2px solid color-mix(in srgb,var(--accentFg) 59%,var(--c60-paper));text-align:start;
+}
+:root:not([data-glass-family=tactical]) #list .notes51-slot .notes51-card{
+ background:linear-gradient(112deg,color-mix(in srgb,var(--c60-paper) 41%,var(--card)),var(--card) 64%);
+ border-color:var(--gb);border-inline-start:2px solid color-mix(in srgb,var(--accentFg) 37%,var(--c60-paper));
+ box-shadow:inset 0 1px 0 var(--shine),0 1px 3px var(--line);
+}
+:root:not([data-glass-family=tactical]) #list .notes51-slot .notes51-card.pin{border-inline-start-color:var(--accentFg);}
+#list .notes51-card .tt{font-weight:780;letter-spacing:-.015em}
+:root:not([data-glass-family=tactical]) #cal8-month{
+ background:linear-gradient(175deg,color-mix(in srgb,var(--c60-instrument) 58%,var(--card)),var(--card) 65%);
+}
+#cal8-month #days >small{font-weight:680;letter-spacing:.025em}
+#cal8-month #mon{font-weight:790;letter-spacing:.012em}
+:root:not([data-glass-family=tactical]) #cal #days button:not(.sel){
+ background:color-mix(in srgb,var(--glass) 64%,var(--card));box-shadow:inset 0 1px 0 var(--shine);
+}
+:root:not([data-glass-family=tactical]) #cal #days button.now:not(.sel){box-shadow:inset 0 0 0 1px var(--accentFg);}
+:root:not([data-glass-family=tactical]) #cal #todos .cal23-task{
+ background:linear-gradient(to right,color-mix(in srgb,var(--cal-priority,var(--acc)) 15%,var(--card)),var(--card) 57%);
+ border-color:var(--gb);border-inline-start:4px solid var(--cal-priority,var(--gb));
+ box-shadow:inset 0 1px 0 var(--shine);border-radius:14px;
+}
+:root:not([data-glass-family=tactical]) #cal #todos .cal23-task.dn{
+ background:color-mix(in srgb,var(--card) 72%,var(--glass));border-inline-start-color:var(--gb);
+}
+#cal #todos .cal23-task-info small{color:var(--mut);line-height:1.3;}
+:root:not([data-glass-family=tactical]) #alarm #alarm173-hero:not(.a173-idle){
+ background:linear-gradient(120deg,color-mix(in srgb,var(--c60-paper) 59%,var(--card)),var(--card) 70%);
+}
+@media(forced-colors:active){
+ .h17-todos .c60-progress progress{opacity:1}
+ .h17-todos .c60-progress-track{display:none}
+}

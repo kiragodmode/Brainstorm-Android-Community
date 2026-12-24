@@ -1,0 +1,122 @@
+﻿/* 6.64 Feather surfaces — paint-only extension of 6.63 Notes-style fade.
+   Modal shells use a solid backing and gradient tint, so underlying content
+   never competes with popup labels. Only resting card/button surfaces change.
+   Keep focus, selection, danger, badges, switch tracks, dividers and shimmer. */
+@media (forced-colors:none) {
+ html:root:not([data-glass-family=tactical],[data-glass-theme=eldritch]) {
+  --fade664-card:linear-gradient(115deg,color-mix(in srgb,var(--card,var(--control)) 65%,transparent),color-mix(in srgb,var(--card,var(--control)) 18%,transparent) 85%,transparent);
+  --fade664-quiet:linear-gradient(110deg,color-mix(in srgb,var(--control,var(--card)) 90%,transparent),color-mix(in srgb,var(--control,var(--card)) 35%,transparent) 85%,transparent);
+  --fade664-solid:linear-gradient(115deg,color-mix(in srgb,var(--dock338-solid,#f4f8ff) 90%,var(--ink,#17263d)) 0%,var(--dock338-solid,#f4f8ff) 80%);
+ }
+ /* Home: do not change the merged battery/launcher card from 6.63 or
+    the layout and behavior of the app shortcut rail. */
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets > .h17-grid > :is(.h17-card:not([data-haw657-merged]),.h577-launchpad,.h579-today,.it290-home) {
+  background:var(--fade664-card)!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ /* Main floating app dock and app/context drawer. */
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] .ga-grid-overlay #glass-app-picker.ga-picker.ga-grid-picker,
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] .ga-overlay.ga-context .ga-context-card {
+  background:var(--fade664-solid)!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] .ga-grid-overlay #glass-app-picker.ga-grid-picker:is([data-ga-tab=apps],[data-ga-tab=hidden],[data-ga-tab=tools]) .ga-picker-row:not(:active,:focus-visible,[aria-pressed=true],[aria-checked=true]),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] .ga-grid-overlay #glass-app-picker.ga-grid-picker[data-ga-tab=tools] .ga-tool-tile:not(:active,:focus-visible,[aria-pressed=true],[aria-checked=true]),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #glass-app-picker.ga-grid-picker .ga-picker-tabs>.ga-picker-tab:not(:active,:focus-visible,[aria-pressed=true]),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #glass-app-picker.ga-grid-picker :is(.ga-hidden-apps,.ga-hidden-section541>button,.ga-launcher-options>button,.ga-order-row,.ga-tool-back):not(:disabled,:active,:focus-visible,[aria-pressed=true],[aria-expanded=true]),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] .ga-overlay.ga-context .ga-context-card .ga-context-action:not(.dng,.pri,:disabled,:active,:focus-visible,[aria-pressed=true]) {
+  background:var(--fade664-quiet)!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ /* Search fields preserve their boundary when focused. */
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] .ga-grid-overlay #glass-app-picker.ga-grid-picker .ga-picker-search:not(:focus-within),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #home17-search form.h17s-dock .h17s-field:not(:focus-within) {
+  background:var(--fade664-quiet)!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ /* Other core section card surfaces and contact detail panels. */
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=contacts] #contacts,body>#contacts[data-wipe-preview]) #clist :is(.ci517-row,.contact-card):not(:active,:focus-within,[aria-selected=true]),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #ci517-profile :is(.ci517-group,.ci517-profilehead),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=contacts] #contacts,body>#contacts[data-wipe-preview]) :is(.ci517-stat,#ci517-filters),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=clips] #clips,body>#clips[data-wipe-preview]) .people225-slot .row.clip:not(.open,:focus-within),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #panel #panel-scroll :is(.s50-group,.s267-dock-card,.s50-empty,.appearance8-block),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #home17-search :is(.h17s-row:not(:active,:focus-visible,[aria-pressed=true]),.h17s-options,.h17s-suggestions:not(.gsh44-empty)) {
+  background:var(--fade664-card)!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ /* Setting group dividers soften without removing their spacing. */
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #panel #panel-scroll .s50-group .s50-row-wrap {border-top-color:color-mix(in srgb,var(--line) 35%,transparent)!important}
+ /* Shell/header/navigation, action sheets and tools retain opaque backing;
+    only the containers are painted here, not selected controls or fields. */
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > :is(header#brainstorm-header:has(>h1),nav#nav),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #sheet:has(>b):has(>button),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #sheet[data-sheet55],
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] .page>.tool-panel,
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #glass-app-picker .ga-tool-head {
+  background:var(--fade664-solid)!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #sheet[data-sheet55=actions]>button:not(.dng,.pri,.language-refresh-apply,:active,:disabled,:focus-visible,[aria-pressed=true],[data-sheet55-danger],[data-sheet55-choice]),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body[data-surface] #sheet:has(>b):has(>button)>button:not(.dng,.pri,.language-refresh-apply,:active,:disabled,:focus-visible,[aria-pressed=true],[data-sheet55-danger],[data-sheet55-choice]) {
+  background:var(--fade664-quiet)!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ /* A selected tab must remain visible; do not style the animated marker. */
+}
+
+
+/* Four visible destinations only: a centered floating bar, equal widths, no
+   change to the 48px minimum bar, swipe order, safe bottom inset, or badge logic. */
+@media (forced-colors:none) {
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > nav#nav.nav37-customizable:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])):not(:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden]))){
+  --fade664-nav-active:linear-gradient(110deg,color-mix(in srgb,var(--accentFg,var(--ink)) 22%,var(--dock338-solid)),color-mix(in srgb,var(--accentFg,var(--ink)) 7%,var(--dock338-solid)));
+  background:var(--fade664-solid)!important;border-color:transparent!important;box-shadow:none!important;
+  inset-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px))!important;
+  width:auto!important;max-width:500px!important;margin-inline:auto!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
+  padding-inline:4px!important;border-radius:21px!important;
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > nav#nav.nav37-customizable:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])):not(:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])))>button:not([hidden]){
+  min-height:44px!important;min-width:0!important;border-radius:16px!important;gap:2px;
+  font-size:clamp(10px,2.8vw,11px);font-weight:600;line-height:1.1;
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > nav#nav.nav37-customizable:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])):not(:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])))>button:not([hidden]) .b54-icon{width:20px;height:20px;stroke-width:1.8}
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > nav#nav.nav37-customizable:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])):not(:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden]))):not([data-nav593-active]):not([data-tab600-preview])>button:is(.on,[aria-current=page]):not([hidden]) {
+  color:var(--accentFg,var(--ink))!important;background:var(--fade664-nav-active)!important;
+  border-color:transparent!important;box-shadow:none!important;font-weight:740;
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > nav#nav.nav37-customizable:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])):not(:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])))[data-nav593-active]>#glass-marker{
+  background:var(--fade664-nav-active)!important;border-color:transparent!important;box-shadow:none!important;border-radius:16px!important;
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > nav#nav.nav37-customizable:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])):not(:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])))[data-nav593-active]>button:is(.on,[aria-current=page]):not([hidden]){
+  color:var(--accentFg,var(--ink))!important;font-weight:740;
+ }
+}
+
+
+
+/* 685 readability: improve small secondary labels without changing the
+   user's overall text scale or introducing new effects. */
+html body #home17-widgets .h17-todo-meta362 :is(.h17-priority,.h17-duo-task-time){font-size:.72rem}
+html body #home17-widgets .h570-glance .h572-compact :is(.hwt-passed-caption382,.hwt-passed-time380){font-size:.72rem}
+html body #cal #cal8-month #days>small{font-size:.72rem;letter-spacing:0;line-height:1.2}
+html body #alarm #alist .a173-toggle .ca51-state{font-size:.72rem}
+html body #alarm #alarm173-open .a173-hero-detail strong{
+ white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25
+}
+html body #contacts>.ci517-overview .ci517-stat small,
+html body #contacts #clist .ci517-originline{font-size:.72rem}
+html body #clips .row.clip .clip685-actions{flex-wrap:wrap;gap:5px;padding-inline-end:32px}
+html body #clips .row.clip .clip685-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding-inline:9px;white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:.85rem}
+html body #clips .row.clip .clip685-actions>.clip685-share{min-inline-size:44px}
+html body #clips .row.clip .clip685-actions svg{flex:none;width:16px;height:16px}
+@media (forced-colors:none) {
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body #panel[data-settings50=root] #panel-scroll .s50-head,
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body #panel[data-settings50=root] #panel-scroll .simple311 :is(.simple311-link,.simple311-toggle):not(:active,:focus-visible,:focus-within),
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body #panel[data-settings50=root] #panel-scroll .simple311-more>summary:not(:active,:focus-visible){
+  background:var(--fade664-card)!important;border-color:transparent!important;box-shadow:none!important
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body #panel[data-settings50=root] #panel-scroll .s50-head-icon{
+  border-color:transparent;box-shadow:none
+ }
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) :is(body[data-surface=clips] #clips,body>#clips[data-wipe-preview]) .row.clip .clip685-actions>button:not(.dng,:active,:focus-visible,:disabled){
+  background:var(--fade664-quiet)!important;border-color:transparent!important;box-shadow:none!important
+ }
+ /* The label is still distinct from badge and icon; respect app text scaling. */
+ html:root[data-glass-theme]:not([data-glass-family=tactical],[data-glass-theme=eldritch]) body:not([data-surface=xdeck],[data-ws524],[data-solo-open]) > nav#nav.nav37-customizable:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])):not(:has(>button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])~button:not([hidden])))>button:not([hidden]){
+  font-size:.72rem
+ }
+}

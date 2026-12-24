@@ -1,0 +1,25 @@
+/* Only built-in accent feedback. No typing, caret or layout animations. */
+html[data-fluid-active]{
+ --fluid-feedback:155ms;--fluid-focus:200ms;--fluid-date:250ms;--fluid-highlight:220ms;
+}
+/* Keep these property-only effects in Fast mode; leave heavy legacy effects off. */
+html[data-fluid-active][data-fluid402="on"] :is(.chip,.v395-filters button,.v398-tag-choices button,#ctx366-action,#v401-header-controls button,#calendar8-grid button){
+ transition-property:background-color,border-color,color;transition-duration:var(--fluid-feedback)!important;transition-timing-function:cubic-bezier(.22,.61,.36,1)
+}
+html[data-fluid-active][data-fluid402="on"] :is(#calendar8-grid button,.cz-day,.calendar8-day){
+ transition-property:background-color,border-color,color;transition-duration:var(--fluid-date)!important;transition-timing-function:cubic-bezier(.22,.61,.36,1)
+}
+html[data-fluid-active][data-fluid402="on"] :is(#title,#tags,#body,#home17-query,#v395-query,#task,#q){
+ transition-property:background-color,border-color,box-shadow;transition-duration:var(--fluid-focus)!important;transition-timing-function:cubic-bezier(.22,.61,.36,1)
+}
+html[data-fluid-active] :is(#title,#tags,#body):focus{
+ outline:none;box-shadow:inset 0 -1px var(--accentFg,var(--ink))
+}
+html[data-fluid-active] :is(.home17-search mark,#home17-search mark,#list mark){
+ animation:fluid402-marker var(--fluid-highlight) cubic-bezier(.22,.61,.36,1) both
+}
+@keyframes fluid402-marker{from{background-color:transparent}}
+@media(prefers-reduced-motion:reduce){
+ html[data-fluid-active][data-fluid402="on"] :is(.chip,.v395-filters button,.v398-tag-choices button,#ctx366-action,#v401-header-controls button,#calendar8-grid button,.cz-day,.calendar8-day,#title,#tags,#body,#home17-query,#v395-query,#task,#q){transition-duration:0s!important}
+ html[data-fluid-active] :is(.home17-search mark,#home17-search mark,#list mark){animation:none}
+}

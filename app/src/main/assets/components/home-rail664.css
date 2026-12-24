@@ -1,0 +1,16 @@
+﻿/* 6.64: one native horizontal, endlessly wrapping Home shortcut rail. */
+html :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets .haw291-area .haw291-cards {
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:4px!important;
+ min-width:0!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+ overscroll-behavior-x:contain!important;overscroll-behavior-y:auto!important;scrollbar-width:none!important;
+ scroll-behavior:auto!important;scroll-snap-type:none!important;touch-action:auto!important;direction:ltr;
+}
+html :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets .haw291-area .haw291-cards::-webkit-scrollbar {display:none}
+html :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets .haw291-area .haw291-cards > .haw291-card {
+ flex:0 0 48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;margin:0!important;box-sizing:border-box!important;
+}
+html :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets .haw291-area .haw291-cards[data-haw659-mode=names] > .haw291-card {
+ flex-basis:124px!important;width:124px!important;min-width:124px!important;max-width:124px!important;
+}
+html :is(body[data-surface="home17-section"] #home17-section,body>#home17-section[data-wipe-preview]) #home17-widgets .haw291-area .haw291-cards .haw291-launch {touch-action:auto!important}
+

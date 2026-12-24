@@ -1,0 +1,10 @@
+build/
+node_modules/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+local.properties
