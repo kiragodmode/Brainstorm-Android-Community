@@ -54,6 +54,8 @@ Set `CHROMIUM_EXECUTABLE` to use a compatible installed Chromium executable. The
 
 ## Source scope and development
 
+[Brainstorm project portfolio](https://github.com/kiragodmode/Brainstorm-Core-OSS/blob/main/docs/PORTFOLIO.md) documents the ecosystem, standalone Deck applications, and current verification status.
+
 The full private 6.74 APK has a different native engine and integrations. Its exact matching native source is not included. **This is not a complete source release of that APK.** The `components/` directory preserves 13 selected 6.74 layout/motion component files byte-for-byte and the MIT-licensed calendar engine from the separate toolkit. Not all component selectors are used by the community preview. See [component inventory and architecture](docs/ARCHITECTURE.md).
 
 - [Brainstorm Core OSS](https://github.com/kiragodmode/Brainstorm-Core-OSS): reusable MIT-licensed engines and standalone tests.
